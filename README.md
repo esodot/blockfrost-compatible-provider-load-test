@@ -49,6 +49,17 @@ The runner checks that `jmeter.properties` exists, that `cardanoProvider` is
 `blockfrost`, `demeter`, or `iagon`, and that the selected provider's API key is
 set instead of left as `ADD_HERE`.
 
+## Test configuration
+
+The **Performance Test** thread group uses 10 users, a 4-second ramp-up, and
+5 loops. Each user runs the 15 GET requests sequentially in each loop, without
+an intentional pause between requests. A complete run therefore sends 750
+requests (50 per endpoint), including any failed requests.
+
+The ramp-up starts approximately 2 to 3 users per second; it does not limit
+concurrency to 2 or 3 users. This is a sustained load test rather than a model of
+a single wallet-add action, and it may trigger provider rate limits.
+
 ## Start JMeter UI
 
 Run:
