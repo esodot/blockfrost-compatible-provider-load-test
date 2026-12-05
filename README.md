@@ -49,6 +49,17 @@ The runner checks that `jmeter.properties` exists, that `cardanoProvider` is
 `blockfrost`, `demeter`, or `iagon`, and that the selected provider's API key is
 set instead of left as `ADD_HERE`.
 
+## Test configuration
+
+The **Performance Test** thread group uses 10 users, a 4-second ramp-up, and
+5 loops. Each user runs the 15 GET requests sequentially in each loop, without
+an intentional pause between requests. A complete run therefore sends 750
+requests (50 per endpoint), including any failed requests.
+
+The ramp-up starts approximately 2 to 3 users per second; it does not limit
+concurrency to 2 or 3 users. This is a sustained load test rather than a model of
+a single wallet-add action, and it may trigger provider rate limits.
+
 ## Start JMeter UI
 
 Run:
@@ -81,20 +92,18 @@ Run:
 ./run.sh cli
 ```
 
-The script runs JMeter in non-GUI mode and writes the measurements to a provider-specific result file.
+The script runs JMeter in non-GUI mode. Each run gets a new directory under
+`results/`, containing a JTL file and an HTML report. Existing runs are not
+overwritten or mixed together.
 
 For example:
 
 ```text
 Cardano provider: blockfrost
 Running CLI performance test...
-Results: blockfrost-results.jtl
+Results: results/blockfrost-20261205-155900-AbCd12/results.jtl
+HTML report: results/blockfrost-20261205-155900-AbCd12/report/index.html
 ```
 
-Depending on the configured provider, the result file is:
-
-```text
-blockfrost-results.jtl
-demeter-results.jtl
-iagon-results.jtl
-```
+Open the printed HTML report path in a browser after the run completes. The
+`results/` directory is ignored by Git.
