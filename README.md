@@ -19,13 +19,8 @@ jmeter --version
 
 ## Setup
 
-Navigate to the load-test directory:
-
-```bash
-cd dev/loadtest
-```
-
-Create your local JMeter configuration from the provided example:
+Run the following commands from the repository root. Create your local JMeter
+configuration from the provided example:
 
 ```bash
 cp jmeter.properties.example jmeter.properties
@@ -49,6 +44,10 @@ Make sure `run.sh` is executable:
 ```bash
 chmod +x run.sh
 ```
+
+The runner checks that `jmeter.properties` exists, that `cardanoProvider` is
+`blockfrost`, `demeter`, or `iagon`, and that the selected provider's API key is
+set instead of left as `ADD_HERE`.
 
 ## Start JMeter UI
 
