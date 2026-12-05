@@ -32,14 +32,26 @@ fi
 echo "Cardano provider: $PROVIDER"
 
 if [ "$1" = "cli" ]; then
+    if ! mkdir -p results; then
+        echo "Error: could not create results directory." >&2
+        exit 1
+    fi
+    RUN_DIR=$(mktemp -d "results/${PROVIDER}-$(date +%Y%m%d-%H%M%S)-XXXXXX") || {
+        echo "Error: could not create a directory for this run." >&2
+        exit 1
+    }
+
     echo "Running CLI performance test..."
-    echo "Results: ${PROVIDER}-results.jtl"
+    echo "Results: ${RUN_DIR}/results.jtl"
+    echo "HTML report: ${RUN_DIR}/report/index.html"
 
     jmeter \
       -n \
       -q jmeter.properties \
       -t Cardano-BF-Compatible-Providers-Test.jmx \
-      -l "${PROVIDER}-results.jtl"
+      -l "${RUN_DIR}/results.jtl" \
+      -e \
+      -o "${RUN_DIR}/report"
 else
     echo "Starting JMeter UI..."
 

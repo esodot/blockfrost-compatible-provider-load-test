@@ -81,20 +81,18 @@ Run:
 ./run.sh cli
 ```
 
-The script runs JMeter in non-GUI mode and writes the measurements to a provider-specific result file.
+The script runs JMeter in non-GUI mode. Each run gets a new directory under
+`results/`, containing a JTL file and an HTML report. Existing runs are not
+overwritten or mixed together.
 
 For example:
 
 ```text
 Cardano provider: blockfrost
 Running CLI performance test...
-Results: blockfrost-results.jtl
+Results: results/blockfrost-20261205-155900-AbCd12/results.jtl
+HTML report: results/blockfrost-20261205-155900-AbCd12/report/index.html
 ```
 
-Depending on the configured provider, the result file is:
-
-```text
-blockfrost-results.jtl
-demeter-results.jtl
-iagon-results.jtl
-```
+Open the printed HTML report path in a browser after the run completes. The
+`results/` directory is ignored by Git.

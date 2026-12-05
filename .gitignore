@@ -3,6 +3,7 @@ jmeter.properties
 
 # JMeter test results
 *.jtl
+results/
 
 # JMeter logs
 jmeter.log
