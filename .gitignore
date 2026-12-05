@@ -1,0 +1,11 @@
+# Local JMeter secrets
+jmeter.properties
+
+# JMeter test results
+*.jtl
+
+# JMeter logs
+jmeter.log
+
+# macOS
+.DS_Store
