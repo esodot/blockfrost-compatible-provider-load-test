@@ -53,12 +53,15 @@ set instead of left as `ADD_HERE`.
 ## Test configuration
 
 The **Performance Test** thread group uses 10 users, a 4-second ramp-up, and
-5 loops, without an intentional pause between requests. Blockfrost, Demeter, and
-Iagon each run the same 15 GET requests per loop, for 750 requests per run (50
-per endpoint). Nexus uses its own API and runs only
-`GET /api/blocks/latest?network=CARDANO_MAINNET`, for 50 requests per run.
-These counts include failed requests; Nexus results are not directly comparable
-to the full 15-endpoint workload.
+5 loops, without an intentional pause between requests. Each provider runs the
+same 15 GET requests per loop, for 750 requests per run (50 per endpoint),
+including failed requests.
+
+Nexus uses its [Blockfrost-compatible API](https://nexus.gerowallet.io/docs/blockfrost-compatibility)
+at `https://nexus.gerowallet.io/api/v0` with a Cardano mainnet API key. Nexus
+currently documents the account-root endpoint (`/accounts/{stake_address}`) as
+unsupported, so that request is expected to fail. Other endpoints can also
+return errors depending on the provider and data availability.
 
 The ramp-up starts approximately 2 to 3 users per second; it does not limit
 concurrency to 2 or 3 users. This is a sustained load test rather than a model of
