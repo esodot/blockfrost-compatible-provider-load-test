@@ -1,6 +1,6 @@
 # Cardano Provider Load Test
 
-JMeter load test for comparing the Cardano API providers **Blockfrost**, **Demeter**, and **Iagon** using the same API requests and test configuration.
+JMeter load test for Cardano API providers **Blockfrost**, **Demeter**, **Iagon**, and **GeroWallet Nexus**.
 
 ## Requirements
 
@@ -31,12 +31,13 @@ Edit `jmeter.properties`:
 ```properties
 resultcollector.action_if_file_exists=APPEND
 
-# Available values: blockfrost, demeter, iagon
+# Available values: blockfrost, demeter, iagon, nexus
 cardanoProvider=blockfrost
 
 dmtrApiKey=ADD_HERE
 bfApiKey=ADD_HERE
 iagonApiKey=ADD_HERE
+nexusApiKey=ADD_HERE
 ```
 
 Make sure `run.sh` is executable:
@@ -46,15 +47,21 @@ chmod +x run.sh
 ```
 
 The runner checks that `jmeter.properties` exists, that `cardanoProvider` is
-`blockfrost`, `demeter`, or `iagon`, and that the selected provider's API key is
+`blockfrost`, `demeter`, `iagon`, or `nexus`, and that the selected provider's API key is
 set instead of left as `ADD_HERE`.
 
 ## Test configuration
 
 The **Performance Test** thread group uses 10 users, a 4-second ramp-up, and
-5 loops. Each user runs the 15 GET requests sequentially in each loop, without
-an intentional pause between requests. A complete run therefore sends 750
-requests (50 per endpoint), including any failed requests.
+5 loops, without an intentional pause between requests. Each provider runs the
+same 15 GET requests per loop, for 750 requests per run (50 per endpoint),
+including failed requests.
+
+Nexus uses its [Blockfrost-compatible API](https://nexus.gerowallet.io/docs/blockfrost-compatibility)
+at `https://nexus.gerowallet.io/api/v0` with a Cardano mainnet API key. Nexus
+currently documents the account-root endpoint (`/accounts/{stake_address}`) as
+unsupported, so that request is expected to fail. Other endpoints can also
+return errors depending on the provider and data availability.
 
 The ramp-up starts approximately 2 to 3 users per second; it does not limit
 concurrency to 2 or 3 users. This is a sustained load test rather than a model of

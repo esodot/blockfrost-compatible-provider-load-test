@@ -1,10 +1,11 @@
 # What to do if a result file already exists
 resultcollector.action_if_file_exists=APPEND
 
-# Provider: blockfrost, demeter, or iagon
+# Provider: blockfrost, demeter, iagon, or nexus
 cardanoProvider=blockfrost
 
 # API keys
 dmtrApiKey=ADD_HERE
 bfApiKey=ADD_HERE
 iagonApiKey=ADD_HERE
+nexusApiKey=ADD_HERE

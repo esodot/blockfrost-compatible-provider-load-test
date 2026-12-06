@@ -17,8 +17,11 @@ case "$PROVIDER" in
     iagon)
         API_KEY_NAME=iagonApiKey
         ;;
+    nexus)
+        API_KEY_NAME=nexusApiKey
+        ;;
     *)
-        echo "Error: cardanoProvider must be blockfrost, demeter, or iagon." >&2
+        echo "Error: cardanoProvider must be blockfrost, demeter, iagon, or nexus." >&2
         exit 1
         ;;
 esac

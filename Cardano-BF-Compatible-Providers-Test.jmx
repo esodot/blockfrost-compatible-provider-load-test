@@ -341,6 +341,12 @@ switch (provider) {
         vars.put(&apos;authKey&apos;, props.get(&apos;iagonApiKey&apos;))
         break
 
+    case &apos;nexus&apos;:
+        vars.put(&apos;cardanoDomain&apos;, &apos;nexus.gerowallet.io&apos;)
+        vars.put(&apos;authHeader&apos;, &apos;X-Api-Key&apos;)
+        vars.put(&apos;authKey&apos;, props.get(&apos;nexusApiKey&apos;))
+        break
+
     default:
         throw new IllegalArgumentException(
             &quot;Unknown cardanoProvider: ${provider}&quot;
